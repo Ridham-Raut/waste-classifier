@@ -1,0 +1,638 @@
+/* ==========================================================================
+   EcoSort — styles
+   Palette: paper white, mint wash, sprout, moss, forest.
+   Bin colours are used only on the result badge, where they carry meaning.
+   ========================================================================== */
+
+:root {
+  --paper: #FAFCF7;
+  --white: #FFFFFF;
+  --mint: #ECF5EA;
+  --sprout: #B9DDB0;
+  --moss: #2F7A45;
+  --moss-dark: #24613A;
+  --forest: #173F26;
+  --text: #1E3326;
+  --muted: #5A6E60;
+  --line: #D5E6D0;
+  --error: #A8322A;
+  --error-bg: #FBEDEB;
+  --warn-bg: #FFF6E0;
+  --warn-text: #6B4A0B;
+
+  /* Real-world bin colours (India's three-stream segregation + reject) */
+  --bin-wet: #2E8B3E;
+  --bin-dry: #2A6FB0;
+  --bin-hazard: #C0392B;
+  --bin-reject: #5C625E;
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --wrap: 1080px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--moss);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+.site-header {
+  background: var(--forest);
+  color: var(--white);
+  padding: 56px 0 64px;
+}
+
+.brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  max-width: 34em;
+  margin: 20px 0 0;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: #E3F0DF;
+}
+
+.recognises {
+  margin: 14px 0 0;
+  font-size: 0.9375rem;
+  color: var(--sprout);
+}
+
+/* --------------------------------------------------------------------------
+   Workspace layout
+   -------------------------------------------------------------------------- */
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin-top: -28px; /* panels overlap the header band slightly */
+  padding-bottom: 64px;
+}
+
+@media (min-width: 860px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+}
+
+.upload-panel,
+.result-panel {
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+
+.upload-panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.result-panel {
+  background: var(--mint);
+  min-height: 100%;
+}
+
+.panel-heading {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--forest);
+}
+
+/* --------------------------------------------------------------------------
+   Drop zone
+   -------------------------------------------------------------------------- */
+.dropzone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  border: 2px dashed var(--sprout);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dropzone:hover {
+  border-color: var(--moss);
+}
+
+/* The real <input> is visually hidden; show focus on its label instead */
+.dropzone:focus-within {
+  outline: 3px solid var(--moss);
+  outline-offset: 3px;
+}
+
+.dropzone.is-dragging {
+  border-color: var(--moss);
+  border-style: solid;
+  background: var(--mint);
+}
+
+.dropzone.has-image {
+  border-style: solid;
+  border-color: var(--line);
+  background: var(--white);
+}
+
+.dropzone-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.dropzone-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  color: var(--moss);
+}
+
+.dropzone-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.375rem;
+  color: var(--forest);
+}
+
+.dropzone-hint {
+  color: var(--text);
+}
+
+.dropzone-formats {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.link-like {
+  color: var(--moss);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.preview {
+  width: 100%;
+  height: 340px;
+  object-fit: contain;
+  background: var(--white);
+}
+
+.file-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+#file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--moss);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  color: var(--moss-dark);
+}
+
+.form-error {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--error-bg);
+  color: var(--error);
+  font-size: 0.9375rem;
+}
+
+/* --------------------------------------------------------------------------
+   Classify button
+   -------------------------------------------------------------------------- */
+.classify-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--moss);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.classify-button:hover:not(:disabled) {
+  background: var(--moss-dark);
+}
+
+.classify-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.classify-button:disabled {
+  background: #C9D8C6;
+  color: #F4F8F2;
+  cursor: not-allowed;
+}
+
+.classify-button.is-loading {
+  background: var(--moss);
+  color: var(--white);
+  cursor: progress;
+}
+
+.spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.classify-button.is-loading .spinner {
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Result states
+   -------------------------------------------------------------------------- */
+.result-empty p {
+  margin: 0 0 8px;
+}
+
+.result-empty p:first-child {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.375rem;
+  color: var(--forest);
+}
+
+.skeleton {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #DCEBD8 25%, #E8F2E5 50%, #DCEBD8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.skeleton-word {
+  width: 60%;
+  height: 64px;
+  margin-bottom: 20px;
+}
+
+.skeleton-line {
+  height: 16px;
+  margin-bottom: 12px;
+}
+
+.skeleton-line.short {
+  width: 70%;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.result-error {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--error-bg);
+}
+
+.result-error p {
+  margin: 0;
+}
+
+.result-error-title {
+  font-weight: 600;
+  color: var(--error);
+}
+
+.result-error .muted {
+  margin-top: 6px;
+}
+
+.result-error code {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--text);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* The result itself: the one bold element on the page */
+.result-category {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.25rem, 9vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--forest);
+  overflow-wrap: anywhere;
+}
+
+.result.is-revealed .result-category {
+  animation: reveal 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.bin-badge {
+  --bin: var(--bin-dry);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 8px 16px 8px 12px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 2px solid var(--bin);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.bin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bin);
+  flex-shrink: 0;
+}
+
+.bin-badge[data-bin="wet"] { --bin: var(--bin-wet); }
+.bin-badge[data-bin="dry"] { --bin: var(--bin-dry); }
+.bin-badge[data-bin="hazard"] { --bin: var(--bin-hazard); }
+.bin-badge[data-bin="reject"] { --bin: var(--bin-reject); }
+
+.confidence {
+  margin-top: 22px;
+}
+
+.confidence-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+#confidence-value {
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.confidence-track {
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: #D4E7CF;
+  overflow: hidden;
+}
+
+.confidence-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--moss);
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.confidence-fill.is-low {
+  background: #C98A1B;
+}
+
+.low-confidence-note {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  font-size: 0.9375rem;
+}
+
+.tips-heading {
+  margin: 28px 0 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--forest);
+}
+
+.tips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tips li {
+  position: relative;
+  padding: 10px 0 10px 28px;
+  border-top: 1px solid var(--line);
+}
+
+.tips li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.tips li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 19px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50% 0 50% 0; /* small leaf shape */
+  background: var(--moss);
+}
+
+.did-you-know {
+  margin: 18px 0 0;
+  font-size: 0.9375rem;
+  color: var(--text);
+}
+
+.did-you-know strong {
+  color: var(--forest);
+}
+
+.alternatives {
+  margin: 14px 0 0;
+  font-size: 0.875rem;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 32px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.site-footer p {
+  max-width: 60em;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Small screens
+   -------------------------------------------------------------------------- */
+@media (max-width: 520px) {
+  .wrap {
+    padding-inline: 16px;
+  }
+
+  .site-header {
+    padding: 40px 0 52px;
+  }
+
+  .lede {
+    font-size: 1.0625rem;
+  }
+
+  .upload-panel,
+  .result-panel {
+    padding: 20px;
+  }
+
+  .dropzone {
+    min-height: 240px;
+  }
+
+  .preview {
+    height: 260px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

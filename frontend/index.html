@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoSort: find the right bin for your waste</title>
+  <meta name="description" content="Upload a photo of an item and EcoSort tells you what kind of waste it is and how to dispose of it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1 class="brand">EcoSort</h1>
+      <p class="lede">
+        Not sure which bin something goes in? Take a photo of it. EcoSort’s machine
+        learning model recognises the material and tells you how to dispose of it properly.
+      </p>
+      <p class="recognises">
+        Recognises cardboard, glass, metal, paper, plastic and general trash.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap workspace">
+    <!-- Left column: upload -->
+    <section class="upload-panel" aria-labelledby="upload-heading">
+      <h2 id="upload-heading" class="panel-heading">Your item</h2>
+
+      <label class="dropzone" id="dropzone" for="file-input">
+        <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/bmp" class="visually-hidden">
+
+        <span class="dropzone-empty" id="dropzone-empty">
+          <svg class="dropzone-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 31V13m0 0-7 7m7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 30v5a4 4 0 0 0 4 4h22a4 4 0 0 0 4-4v-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span class="dropzone-title">Drop a photo here</span>
+          <span class="dropzone-hint">or <span class="link-like">choose a file</span> from your device</span>
+          <span class="dropzone-formats">JPG, PNG or WebP, up to 10 MB. You can also paste an image.</span>
+        </span>
+
+        <img id="preview" class="preview" alt="" hidden>
+      </label>
+
+      <p class="file-meta" id="file-meta" hidden>
+        <span id="file-name"></span>
+        <button type="button" class="text-button" id="clear-button">Choose a different photo</button>
+      </p>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+
+      <button type="button" class="classify-button" id="classify-button" disabled>
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="classify-label">Classify waste</span>
+      </button>
+    </section>
+
+    <!-- Right column: result -->
+    <section class="result-panel" aria-labelledby="result-heading" aria-live="polite">
+      <h2 id="result-heading" class="panel-heading">Where it goes</h2>
+
+      <div class="result-empty" id="result-empty">
+        <p>Your result will appear here.</p>
+        <p class="muted">For the best result, photograph one item on a plain background in good light.</p>
+      </div>
+
+      <div class="result-loading" id="result-loading" hidden>
+        <div class="skeleton skeleton-word"></div>
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-line short"></div>
+      </div>
+
+      <div class="result-error" id="result-error" hidden>
+        <p class="result-error-title" id="result-error-title"></p>
+        <p class="muted" id="result-error-detail"></p>
+      </div>
+
+      <article class="result" id="result" hidden>
+        <p class="result-category" id="result-category"></p>
+
+        <p class="bin-badge" id="bin-badge">
+          <span class="bin-dot" aria-hidden="true"></span>
+          <span id="bin-name"></span>
+        </p>
+
+        <div class="confidence">
+          <div class="confidence-row">
+            <span>Confidence</span>
+            <span id="confidence-value"></span>
+          </div>
+          <div class="confidence-track" aria-hidden="true">
+            <div class="confidence-fill" id="confidence-fill"></div>
+          </div>
+        </div>
+
+        <p class="low-confidence-note" id="low-confidence-note" hidden>
+          The model isn’t sure about this one. Check the tips below against your item,
+          or try a clearer photo of just the item on a plain background.
+        </p>
+
+        <h3 class="tips-heading">How to dispose of it</h3>
+        <ul class="tips" id="tips"></ul>
+
+        <p class="did-you-know" id="did-you-know"></p>
+
+        <p class="alternatives muted" id="alternatives" hidden></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>EcoSort is a student machine learning project. Local rules vary, so when in doubt, check your municipality’s segregation guidelines.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
